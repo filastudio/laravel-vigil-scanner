@@ -1,0 +1,22 @@
+version: "3.8"
+
+# Laravel Vigil — docker-compose usage example
+#
+# Usage:
+#   LARAVEL_PATH=/path/to/your/laravel-project docker-compose run --rm vigil
+#   LARAVEL_PATH=. docker-compose run --rm vigil scan . --output json,sarif
+#   LARAVEL_PATH=. docker-compose run --rm vigil scan . --fail-on high
+
+services:
+  vigil:
+    image: filastudio/laravel-vigil-scanner:latest
+    # Or build locally:
+    # build: .
+    volumes:
+      # Mount your Laravel project (read-only)
+      - "${LARAVEL_PATH:-.}:/app:ro"
+      # Mount output directory for reports (writable)
+      - "${REPORT_DIR:-./reports}:/reports"
+    environment:
+      - NO_COLOR=${NO_COLOR:-}
+    command: scan . --output json,sarif,markdown --output-dir /reports

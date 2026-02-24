@@ -1,0 +1,21 @@
+# Git
+.git
+.gitignore
+
+# Build artifacts
+vigil
+*.exe
+
+# Documentation
+*.md
+docs/
+assets/
+
+# Test files
+*_test.go
+testdata/
+
+# Reports
+*.json
+*.sarif
+reports/
